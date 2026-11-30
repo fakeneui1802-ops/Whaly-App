@@ -847,6 +847,8 @@ fun MainScaffold(
             composable("other/ghost") { com.droid.whaly.ghost.GhostScreen { screenNavController.popBackStack() } }
             composable("displays") { com.droid.whaly.displays.DisplayScreen { screenNavController.popBackStack() } }
             composable("other/displays") { com.droid.whaly.displays.DisplayScreen { screenNavController.popBackStack() } }
+            composable("ghost_mode") { com.droid.whaly.ghost.GhostModeScreen { screenNavController.popBackStack() } }
+            composable("other/ghost_mode") { com.droid.whaly.ghost.GhostModeScreen { screenNavController.popBackStack() } }
             composable("mifare") { com.droid.whaly.nfc.ui.MifareScreen { screenNavController.popBackStack() } }
             composable("other/mifare") { com.droid.whaly.nfc.ui.MifareScreen { screenNavController.popBackStack() } }
             composable("updater") { com.droid.whaly.updater.UpdaterScreen { screenNavController.popBackStack() } }

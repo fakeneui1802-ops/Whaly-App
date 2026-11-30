@@ -16,6 +16,8 @@ class WhalyApplication : Application() {
         PluginDownloadPolicy.initialize(this)
         // Vault the real adapter name before any screen can touch the radio.
         com.droid.whaly.ghost.GhostIdentity.bind(this)
+        // Multicast lock for the mDNS/SSDP phantoms.
+        com.droid.whaly.gadgets.LanBase.bind(this)
         val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             val log = buildString {

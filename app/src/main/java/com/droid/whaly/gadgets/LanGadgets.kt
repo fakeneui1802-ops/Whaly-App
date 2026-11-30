@@ -26,6 +26,29 @@ import kotlin.random.Random
  */
 internal object LanBase {
 
+    private var appContext: Context? = null
+    private var multicastLock: android.net.wifi.WifiManager.MulticastLock? = null
+
+    fun bind(context: Context) {
+        if (appContext == null) appContext = context.applicationContext
+        if (multicastLock == null) multicastLock = acquireMulticast("whaly-lan")
+    }
+
+    /**
+     * Android drops multicast traffic unless a MulticastLock is held. mDNS and SSDP both
+     * depend on it; without the lock the phantoms send but nothing on the LAN hears them.
+     */
+    fun acquireMulticast(tag: String): android.net.wifi.WifiManager.MulticastLock? {
+        val context = appContext ?: return null
+        return runCatching {
+            val wifi = context.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager
+            wifi?.createMulticastLock(tag)?.apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+        }.getOrNull()
+    }
+
     fun localIpv4(): String? {
         val interfaces = NetworkInterface.getNetworkInterfaces() ?: return null
         for (iface in interfaces) {
@@ -101,7 +124,7 @@ object MdnsPhantom {
     private val names = listOf(
         "HP OfficeJet Pro", "Canon MG3600", "Living Room TV", "Apple TV",
         "Kitchen Speaker", "NAS-2BAY", "Brother HL-L2350", "Bedroom HomePod",
-        "Whaly Phantom", "Office Printer",
+        "Guest Printer", "Office Printer",
     )
 
     fun stop() {
@@ -242,7 +265,7 @@ object SsdpPhantom {
 
     private val names = listOf(
         "Living Room TV", "Kitchen Display", "Office Router",
-        "Whaly Media Server", "Bedroom Renderer", "Garage Gateway",
+        "Media Server", "Bedroom Renderer", "Garage Gateway",
     )
 
     fun stop() {

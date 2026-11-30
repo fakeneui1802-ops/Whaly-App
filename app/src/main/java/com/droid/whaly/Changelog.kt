@@ -16,6 +16,22 @@ object Changelog {
 
     val entries: List<ChangelogEntry> = listOf(
         ChangelogEntry(
+            version = "4.6",
+            intro = "Ghost Mode: range trolls with nothing identifying on the wire.",
+            added = listOf(
+                "Ghost Mode tab: popup storm, Apple tracker alert, cast troll, UPnP troll and ultrasonic tone in one place.",
+                "Cast troll announces a Chromecast, AirPlay TV, AirPlay speaker and Spotify Connect endpoint with invented names.",
+                "Printer mode announces an IPP/AirPrint printer instead.",
+                "Ultrasonic tone: 17.7 kHz steady, 17-20 kHz triangle sweep, and a pulsed mode, windowed at block edges.",
+                "Multicast lock held while the app is alive, so mDNS and SSDP phantoms are heard on Android 16.",
+            ),
+            patched = listOf(
+                "Phantom names no longer contain the app name.",
+                "Ghost Mode states the identity guarantees on screen: no adapter writes, no local name, no model, serial, ANDROID_ID or IMEI.",
+            ),
+            removed = emptyList(),
+        ),
+        ChangelogEntry(
             version = "4.5",
             intro = "Displays: projectors, panels and whiteboards found by service, not by guess.",
             added = listOf(
