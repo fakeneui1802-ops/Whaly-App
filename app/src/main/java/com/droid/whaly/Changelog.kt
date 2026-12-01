@@ -16,6 +16,19 @@ object Changelog {
 
     val entries: List<ChangelogEntry> = listOf(
         ChangelogEntry(
+            version = "4.7",
+            intro = "Scooter list filtered again — signature matches by default, everything on demand.",
+            added = listOf(
+                "Scooter tab has two filters: Scooters (signature match) and All BLE.",
+                "Empty state points at the All BLE filter when no signature has been seen yet.",
+            ),
+            patched = listOf(
+                "The unfiltered scan stays: nothing is dropped at the radio, the filter is applied to the list.",
+                "Connected devices remain visible in both filters.",
+            ),
+            removed = emptyList(),
+        ),
+        ChangelogEntry(
             version = "4.6",
             intro = "Ghost Mode: range trolls with nothing identifying on the wire.",
             added = listOf(

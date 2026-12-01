@@ -28,6 +28,15 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
     private val _scanError = MutableStateFlow<String?>(null)
     val scanError: StateFlow<String?> = _scanError.asStateFlow()
 
+    /** false = scooters only; true = every BLE device in range. */
+    private val _showAll = MutableStateFlow(false)
+    val showAll: StateFlow<Boolean> = _showAll.asStateFlow()
+
+    fun setShowAll(enabled: Boolean) {
+        _showAll.value = enabled
+        publish()
+    }
+
     private val _connectedAddress = MutableStateFlow<String?>(null)
     val connectedAddress: StateFlow<String?> = _connectedAddress.asStateFlow()
 
@@ -209,13 +218,14 @@ class ScooterHackViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun publish() {
-        _devices.value = deviceMap.values
+        val all = deviceMap.values.toList()
+        val visible = if (_showAll.value) all else all.filter { it.likely || it.isConnected }
+        _devices.value = visible
             .sortedWith(
                 compareByDescending<ScooterDevice> { it.isConnected }
                     .thenByDescending { it.likely }
                     .thenByDescending { it.rssi },
             )
-            .toList()
     }
 
     override fun onCleared() {

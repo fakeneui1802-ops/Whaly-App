@@ -74,6 +74,7 @@ fun ScooterHackScreen(
     val devices by viewModel.devices.collectAsState()
     val isScanning by viewModel.isScanning.collectAsState()
     val scanError by viewModel.scanError.collectAsState()
+    val showAll by viewModel.showAll.collectAsState()
     val colorScheme = MaterialTheme.colorScheme
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -134,6 +135,28 @@ fun ScooterHackScreen(
         ) {
             Spacer(Modifier.height(8.dp))
 
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                androidx.compose.material3.FilterChip(
+                    selected = !showAll,
+                    onClick = { viewModel.setShowAll(false) },
+                    label = { Text("Scooters") },
+                )
+                androidx.compose.material3.FilterChip(
+                    selected = showAll,
+                    onClick = { viewModel.setShowAll(true) },
+                    label = { Text("All BLE") },
+                )
+                Text(
+                    "${devices.size} shown",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colorScheme.onSurfaceVariant,
+                )
+            }
+
             if (devices.isEmpty()) {
                 Box(
                     modifier = Modifier
@@ -157,7 +180,12 @@ fun ScooterHackScreen(
                             )
                         } else {
                             Text(
-                                text = scanError ?: stringResource(R.string.scooter_empty),
+                                text = scanError
+                                    ?: if (showAll) {
+                                        stringResource(R.string.scooter_empty)
+                                    } else {
+                                        "No scooter signature yet — switch to All BLE to see every device."
+                                    },
                                 color = colorScheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodyMedium,
                             )
